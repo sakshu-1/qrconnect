@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Camera and mic test</title>
+<style>body{font-family:system-ui,sans-serif;max-width:420px;margin:24px auto;padding:0 16px}button{font-size:18px;padding:14px 20px;border-radius:12px;border:0;background:#6A2BD9;color:#fff}video{width:100%;border-radius:12px;margin-top:16px;background:#000}li{margin:6px 0}</style></head>
+<body>
+<h1>Camera and mic test</h1>
+<!-- PHASE 0 TEST: open on a real iPhone (Safari) and Android (Chrome) over your https domain. -->
+<ul id="out"></ul>
+<button id="go">Test camera and mic</button>
+<video id="v" autoplay playsinline muted></video>
+<script>
+const out=document.getElementById('out');
+const log=(t,ok)=>{const li=document.createElement('li');li.textContent=(ok?'OK: ':'PROBLEM: ')+t;out.appendChild(li);};
+// 1) must be https, or the browser blocks camera and mic
+log('Secure page (https): '+window.isSecureContext, window.isSecureContext);
+// 2) in-app browsers (Instagram, WhatsApp, Facebook) often block the mic
+const inApp=/FBAN|FBAV|Instagram|WhatsApp|Line\//i.test(navigator.userAgent);
+log('Normal browser (not in-app): '+!inApp, !inApp);
+// 3) Safari needs a user tap before starting, so start only inside the click
+document.getElementById('go').onclick=async()=>{
+  try{
+    const s=await navigator.mediaDevices.getUserMedia({video:true,audio:true});
+    document.getElementById('v').srcObject=s;
+    log('Camera and microphone working',true);
+  }catch(e){log('Blocked: '+e.name+' - allow permission or open in Safari/Chrome',false);}
+};
+</script></body></html>

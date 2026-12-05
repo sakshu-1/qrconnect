@@ -1,0 +1,13 @@
+# Phases (tick when done)
+- [ ] 0 Setup: domain, Cloudflare, accounts, HTTPS camera test
+- [ ] 1 core: owner OTP login
+- [ ] 2 qr + assets: batches, print PDF, activation
+- [ ] 3 scan + safety: public page, OTP-or-skip, rate limits
+- [ ] 4 messaging + notify: messages, push, DND
+- [ ] 5 mobile: Flutter owner app
+- [ ] 6 calls: masked audio (LiveKit)
+- [ ] 7 video: home video calls
+- [ ] 8 leads: consented marketing numbers
+- [ ] 9 admin: panel
+- [ ] 10 services + shop
+- [ ] 11 launch: policy, testing, store submission
